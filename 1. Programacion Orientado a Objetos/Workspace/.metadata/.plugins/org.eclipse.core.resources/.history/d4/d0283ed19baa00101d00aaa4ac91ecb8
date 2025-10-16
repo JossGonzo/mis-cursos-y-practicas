@@ -1,0 +1,9 @@
+package com.mx.Entidades;
+
+public class Animal {
+	
+	protected String nombre;
+	String color;
+	String tamanio;
+	String tipoReproduccion;
+}

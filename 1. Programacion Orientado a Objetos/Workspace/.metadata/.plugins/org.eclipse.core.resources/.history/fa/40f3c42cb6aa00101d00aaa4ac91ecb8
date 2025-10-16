@@ -1,0 +1,6 @@
+package com.mx.Lambda;
+
+@FunctionalInterface
+public interface Saludo {
+
+}

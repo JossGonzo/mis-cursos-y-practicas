@@ -1,0 +1,54 @@
+package com.mx.Casa;
+
+public class Principal {
+	public static void main (String [] args) {
+		
+		// Variables locales
+				String color;
+				int noPisos;
+				double precio;
+				String direccion;
+				int noHabitaciones;
+
+				Casa casa1 = new Casa("Gris", 2, 2500000, "av.SiempreViva", 7);
+				Casa casa2 = new Casa("blanca", 2, 700500, "Naucalpan", 5);
+				Casa casa3 = new Casa("beige", 2, 1700000, "El Roble", 4);
+				Casa casa4 = new Casa("Blanca", 2, 1200000, "Calle 5 de Mayo 15", 8);
+				Casa casa5 = new Casa("Naranja",3, 100000, "Constituyentes no.125" , 7);
+				
+				// Objeto Aux
+				Casa casa = null;
+				
+				// Instancia de Implemtentacion
+				Implementacion imp = new Implementacion();
+				
+				// Agregar info a la Lista
+				imp.guardar(casa1);
+				imp.guardar(casa2);
+				imp.guardar(casa3);
+				imp.guardar(casa4);
+				imp.guardar(casa5);
+				
+				// Mostrar datos
+				imp.mostrar();
+				
+				// Buscar casa
+				casa = imp.buscar(0);
+				System.out.println("\n Elemento encontrado:\n" + casa);
+				
+				// Editar
+				casa = imp.buscar(0);  // 1.- BUSCAR
+				casa.setColor("ROSA"); // 2.- EDITAR
+				imp.editar(0, casa);   // 3.- Agregar a la Lista
+				imp.mostrar();
+				
+				// ELIMINAR
+				casa = imp.buscar(0);  // 1.- BUSCAR
+				imp.eliminar(casa);	   // 2.- ELIMINAR
+				imp.mostrar();
+				
+				// CONTAR
+				imp.contarRegistros();
+	}
+
+}

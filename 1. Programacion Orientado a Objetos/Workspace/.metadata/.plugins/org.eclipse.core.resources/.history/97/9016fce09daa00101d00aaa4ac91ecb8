@@ -1,0 +1,6 @@
+package com.mx.Entidades;
+
+public class Perro extends Animal{
+	
+	
+}

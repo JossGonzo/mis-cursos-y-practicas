@@ -1,0 +1,14 @@
+package com.mx.Entidades;
+
+public class Animal {
+	
+	protected String nombre;
+	protected String color;
+	protected String tamanio;
+	protected String tipoReproduccion;
+	
+	public void hacerSonido(String sonido) {
+		
+	}
+}
+ 

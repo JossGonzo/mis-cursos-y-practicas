@@ -1,0 +1,9 @@
+package com.mx.HashMap;
+
+public interface Metodos {
+
+	public void guardar(Mueble mueble);
+
+	public void editar(Mueble mueble);
+
+}

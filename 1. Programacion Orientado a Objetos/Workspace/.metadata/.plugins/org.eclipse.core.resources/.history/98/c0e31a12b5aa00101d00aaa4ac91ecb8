@@ -1,0 +1,7 @@
+package com.mx.Lambda;
+
+public class Alumno {
+
+	int matricula;
+	String nombre;
+}

@@ -1,0 +1,10 @@
+package com.mx.HashMap;
+
+public class Mueble {
+	
+	String nombre;
+	String color;
+	String material;
+	double precio;
+
+}

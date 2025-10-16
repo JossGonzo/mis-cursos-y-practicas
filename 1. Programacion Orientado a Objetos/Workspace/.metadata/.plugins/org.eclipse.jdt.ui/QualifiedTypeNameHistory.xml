@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<qualifiedTypeNameHistroy>
+    <fullyQualifiedTypeName name="java.awt.List"/>
+    <fullyQualifiedTypeName name="com.mx.Alumno.Alumno"/>
+    <fullyQualifiedTypeName name="com.mx.Computarora.Computadora"/>
+    <fullyQualifiedTypeName name="com.mx.Muebles.Implementacion"/>
+    <fullyQualifiedTypeName name="java.lang.System"/>
+    <fullyQualifiedTypeName name="java.util.Scanner"/>
+    <fullyQualifiedTypeName name="com.mx.Muebles.Mueble"/>
+    <fullyQualifiedTypeName name="java.util.InputMismatchException"/>
+    <fullyQualifiedTypeName name="java.lang.Math"/>
+    <fullyQualifiedTypeName name="java.util.HashMap"/>
+    <fullyQualifiedTypeName name="com.mx.HashMap.Implementacion"/>
+    <fullyQualifiedTypeName name="com.mx.HashMap.Mueble"/>
+    <fullyQualifiedTypeName name="com.mx.Entidades.Animal"/>
+    <fullyQualifiedTypeName name="com.mx.Principal.Principal"/>
+    <fullyQualifiedTypeName name="com.mx.Entidades.Gato"/>
+    <fullyQualifiedTypeName name="com.mx.Entidades.Perro"/>
+    <fullyQualifiedTypeName name="java.lang.FunctionalInterface"/>
+    <fullyQualifiedTypeName name="java.lang.String"/>
+    <fullyQualifiedTypeName name="java.util.ArrayList"/>
+    <fullyQualifiedTypeName name="java.util.stream.Collectors"/>
+    <fullyQualifiedTypeName name="java.util.OptionalDouble"/>
+    <fullyQualifiedTypeName name="java.util.List"/>
+    <fullyQualifiedTypeName name="com.mx.Lambda.CalcularPromedio"/>
+</qualifiedTypeNameHistroy>

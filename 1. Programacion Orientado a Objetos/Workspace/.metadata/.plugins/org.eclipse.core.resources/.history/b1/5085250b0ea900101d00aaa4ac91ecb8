@@ -1,0 +1,35 @@
+package com.mx.Muebles;
+
+public class Implementacion implements Metodos{
+
+	@Override
+	public void guardar(Mueble mueble) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public Mueble buscar(int indice) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public void editar(int indice, Mueble mueble) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void eliminar(Mueble mueble) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void mostrar() {
+		// TODO Auto-generated method stub
+		
+	}
+
+}

@@ -1,0 +1,10 @@
+package com.mx.HashMap;
+
+public class Principal {
+
+	public static void main(String[] args) {
+
+		Mueble m1 = new Mueble("Alacena", "cafe", "MDF", 5500.25, 1, "Cocina");
+	}
+
+}

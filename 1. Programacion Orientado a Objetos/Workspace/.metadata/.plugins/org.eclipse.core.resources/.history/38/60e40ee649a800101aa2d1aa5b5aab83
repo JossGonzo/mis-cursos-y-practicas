@@ -1,0 +1,9 @@
+package com.mx.Computarora;//Nombre del paquete donde se almacena la clase
+
+public class Coputadora {/*Clase Computadora con modificador de acceso de tipo 
+publico para el acceso de cualquier parte del proyecto */
+
+//Atributos
+	
+
+}

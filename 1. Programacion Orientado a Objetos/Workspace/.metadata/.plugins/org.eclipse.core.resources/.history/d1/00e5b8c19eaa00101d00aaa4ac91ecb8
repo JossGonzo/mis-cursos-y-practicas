@@ -1,0 +1,12 @@
+package com.mx.Principal;
+
+import com.mx.Entidades.Gato;
+
+public class Principal {
+
+	public static void main(String[] args) {
+
+		Gato gato1 =  new Gato("kitty", "amarillo","pequeño", "mamifero");
+	}
+
+}

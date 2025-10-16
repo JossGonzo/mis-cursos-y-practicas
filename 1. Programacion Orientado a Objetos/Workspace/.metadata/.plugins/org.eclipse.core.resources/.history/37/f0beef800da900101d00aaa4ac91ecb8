@@ -1,0 +1,9 @@
+package com.mx.Muebles;
+
+public class Mueble {
+	String color;
+	double precio;
+	int noPiezas;
+	String material;
+	String ubicacion;
+}

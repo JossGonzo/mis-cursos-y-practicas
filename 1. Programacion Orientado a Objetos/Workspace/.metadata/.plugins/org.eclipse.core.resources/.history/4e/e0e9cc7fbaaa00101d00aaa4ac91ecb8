@@ -1,0 +1,72 @@
+package com.mx.Lambda;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Principal {
+
+	public static void main(String [] args) {
+		
+		List<Alumno> lista = new ArrayList<Alumno>();
+
+		lista.add(new Alumno(1020, "Juan", "Sanchez", "Olivares", 25, "Ing. En Sistemas Computacionales", "BUAP"));
+		lista.add(new Alumno(1021, "Jorge", "Alacantara", "Borguez", 21, "FIQ", "BUAP"));
+		lista.add(new Alumno(1022, "Mario", "Fernandez", "Ozuna", 24, "Quimica", "BUAP"));
+		lista.add(new Alumno(1023, "Brenda", "Britani", "Yandel", 26, "FCC", "BUAP"));
+		lista.add(new Alumno(1024, "Angel", "Ribas", "Olvera", 23, "Ingenieria en Ciencias de la Computacion", "UTP"));
+		lista.add(new Alumno(1025, "Raul", "Lopez", "Lopez", 24, "Lic. en Ciencias de la Computacion", "ITP"));
+		lista.add(new Alumno(1026, "Karla", "Martinez", "Perez", 26, "Ingenieria en Ciencias de la Computacion","BUAP"));
+		lista.add(new Alumno(1027, "Martin", "Olguin", "Olguin", 27, "Lic. Derecho", "CESNe"));
+		lista.add(new Alumno(1028, "Sabrina", "Rosales", "Hernandez", 25, "Lic. Administracón", "UAEM"));
+		lista.add(new Alumno(1029, "Edgar", "Quinto", "De Jesus", 23, "Lic. Administración", "UAEM"));
+		lista.add(new Alumno(1030, "Sara", "Miranda", "Hernandez", 22, "Lic. Administracion", "UPAEP"));
+		lista.add(new Alumno(1031, "Aline", "Flores", "Ruiz", 20, "Medicina Veterinaria", "BUAP"));
+		lista.add(new Alumno(1032, "Donovan", "Vazquez", "Lopez", 23, "Lic. Fisico Matematicas", "UVM"));
+	
+		//System.out.println(lista);
+	
+		
+		
+
+		// Aplicación de la Expresión LAMNDA
+		lista.forEach(
+				// Expresión LAMBDA
+
+				(alumno) -> {
+					System.out.println("Nombre del alumno: " 
+											+ alumno.getNombre() + " " 
+											+ alumno.getaPaterno()
+											+ alumno.getaMaterno());
+				}
+
+		);
+
+		// --------------------------------------------------------------------------------------------
+
+		System.out.println("\n\n---------------> Detalle del alumno:\n\n");
+		
+		// imprimir la inforamacion del Alumno aplicando filtros.
+		lista.stream().filter(
+				// Expresion Lambda
+				arg -> 
+				arg.getUniversidad().equalsIgnoreCase("Buap"))
+		.forEach(
+				// Expresion Lambda
+				alumno -> 
+				System.out.println("Nombre: " 	+ alumno.getNombre() 
+								+ ", Carrera: " + alumno.getCarrera()
+								+ ", Universidad: " + alumno.getUniversidad()));
+
+		// --------------------------------------------------------------------------------------------
+		// Expresion Lambda con Interface Funcional
+
+		/*Saludo mensaje = (saludo) -> {
+			return saludo;
+		};
+
+		System.out
+				.println("\n Expreciones LAMBDA con 1 parametro\n" + mensaje.saludar("Mensaje con Expresiones LAMBDA"));
+*/
+		ISaludo mensaje = (saludo,despedida) -> saludo + " y " + despedida;
+	}
+}

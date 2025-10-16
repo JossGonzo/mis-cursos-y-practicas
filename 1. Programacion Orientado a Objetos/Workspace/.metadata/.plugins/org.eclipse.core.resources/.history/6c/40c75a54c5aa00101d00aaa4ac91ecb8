@@ -1,0 +1,6 @@
+package com.mx.Lambda;
+
+@FunctionalInterface
+interface AverageCalculator {
+    double calculateAverage(List<Alumno> alumnos);
+}

@@ -1,0 +1,263 @@
+package com.mx.Muebles; // Define el paquete para organizar clases relacionadas
+
+import java.util.InputMismatchException; // Importa la excepción para errores de tipo de entrada
+import java.util.Scanner; // Importa la clase Scanner para leer entradas desde la consola
+
+public class Principal { // Definición de la clase principal
+
+    public static void main(String[] args) { // Método principal, punto de entrada de la aplicación
+        // Variables locales: declara variables locales para almacenar atributos de los muebles
+        String color; // Variable para almacenar el color del mueble
+        double precio; // Variable para almacenar el precio del mueble
+        int noPiezas; // Variable para almacenar el número de piezas del mueble
+        String material; // Variable para almacenar el material del mueble
+        String ubicacion; // Variable para almacenar la ubicación del mueble
+
+        // Inicializa objetos de Mueble que representan diferentes artículos de mobiliario
+        Mueble m1 = new Mueble("Gris", 8000.78, 5, "tela", "sala"); // Primer mueble
+        Mueble m2 = new Mueble("Terracota", 2000, 2, "caoba", "sala"); // Segundo mueble
+        Mueble sofa = new Mueble("azul", 12000.50, 8, "cuero", "sala"); // Sofá
+        Mueble m3 = new Mueble("cafe", 6999.99, 2, "madera", "comedor"); // Mueble de comedor
+        Mueble miMueble = new Mueble("Verde", 5000.00, 1, "tela", "sala"); // Artículo de mobiliario personal
+
+        Mueble mueble = null; // Declara una variable para contener un mueble general
+
+        Implementacion imp = new Implementacion(); // Crea una instancia de la clase Implementacion
+
+        // Guarda los objetos de Mueble inicializados en un sistema de almacenamiento a través de Implementacion
+        imp.guardar(m1);
+        imp.guardar(m2);
+        imp.guardar(sofa);
+        imp.guardar(m3);
+        imp.guardar(miMueble);
+
+        // El siguiente bloque de código está comentado; podría utilizarse para funcionalidad adicional
+        /*
+         * imp.mostrar();
+         * 
+         * mueble = imp.buscar(2); mueble.setMaterial("vinipiel");
+         * 
+         * System.out.println(mueble);
+         * 
+         * mueble = imp.buscar(2); imp.eliminar(mueble);
+         * 
+         * imp.mostrar();
+         * 
+         * imp.contarRegistros();
+         */
+
+        Scanner scan = new Scanner(System.in); // Crea un objeto Scanner para la entrada del usuario
+
+        int menuP = 0, menuS = 0, indice = 0; // Opciones del menú e índices para selecciones
+
+        do { // Inicio del bucle principal del menú
+            // Muestra las opciones del menú principal al usuario
+            System.out.println("MENU DEL CRUD DE MUEBLES" 
+                + "\n     1.- Alta" 
+                + "\n     2.- Editar"
+                + "\n     3.- Mostrar" 
+                + "\n     4.- Eliminar" 
+                + "\n     5.- Buscar" 
+                + "\n     6.- Contar"
+                + "\n     7.- Salir" 
+                + "\nSeleccione una opcion:");
+
+            // Usar try-catch para manejar excepciones de entrada de manera controlada
+            try {
+                menuP = scan.nextInt(); // Lee la entrada del usuario para la opción del menú principal
+                scan.nextLine(); // Limpia el buffer
+
+                // Declaración switch para manejar la selección del menú del usuario
+                switch (menuP) {
+                    case 1: // Opción para agregar un nuevo registro de mueble
+                        System.out.println("*** Opcion para agregar un nuevo registro ***");
+
+                        // Pide al usuario detalles del mueble
+                        System.out.println("Ingresa el color");
+                        color = scan.nextLine();
+
+                        System.out.println("Ingresa el precio");
+                        precio = scan.nextDouble(); // Lee la entrada del precio
+                        scan.nextLine(); // Limpia el buffer
+
+                        System.out.println("Ingresa el numero de piezas");
+                        noPiezas = scan.nextInt(); // Lee el número de piezas
+                        scan.nextLine(); // Limpia el buffer
+
+                        System.out.println("Ingresa el Material");
+                        material = scan.nextLine();
+
+                        System.out.println("Ingresa la ubicacion");
+                        ubicacion = scan.nextLine();
+
+                        // Crea y guarda un nuevo objeto Mueble basado en la entrada
+                        mueble = new Mueble(color, precio, noPiezas, material, ubicacion); 
+                        imp.guardar(mueble); // Guarda el nuevo Mueble
+
+                        System.out.println("\nRegistro guardado correctamente\n"); // Confirma que el registro fue guardado
+
+                        break; // Finaliza el caso 1
+
+                    case 2: // Opción para editar un registro existente
+                        System.out.println("*** Opcion para editar un registro ***");
+                        
+                        imprimirDatos(imp); // Imprime los muebles registrados
+
+                        if (imp.lista.size() > 0) { // Verifica si hay registros disponibles
+                            System.out.println("Indica el indice para mostrar la informacion");
+
+                            indice = scan.nextInt(); // Lee el índice deseado
+                            scan.nextLine(); // Limpia el buffer
+
+                            // Valida que el índice esté en el rango
+                            if (indice > 0 && indice < imp.lista.size()) {
+                                mueble = imp.buscar(indice); // Busca el mueble por índice
+
+                                do {
+                                    // Menú de opciones para editar atributos del mueble
+                                    System.out.println("**** M E N U  E D I T A R ****");
+                                    System.out.println("1.- COLOR");
+                                    System.out.println("2.- MATERIAL");
+                                    System.out.println("3.- PRECIO");
+                                    System.out.println("4.- NUMERO DE PIEZAS");
+                                    System.out.println("5.- UBICACION");
+                                    System.out.println("6.- SALIR");
+                                    System.out.println("*** Elige una opcion ***");
+
+                                    menuS = scan.nextInt(); // Lee la opción del menú de edición
+                                    scan.nextLine(); // Limpia el buffer
+
+                                    switch (menuS) {
+                                        case 1: // Opción para editar el color
+                                            System.out.println("Ingresa el nuevo color");
+                                            color = scan.nextLine();
+                                            mueble.setColor(color); // Actualiza el color
+                                            break;
+
+                                        case 2: // Opción para editar el material
+                                            System.out.println("Ingresa el nuevo Material");
+                                            material = scan.nextLine();
+                                            mueble.setMaterial(material); // Actualiza el material
+                                            break;
+
+                                        case 3: // Opción para editar el precio
+                                            System.out.println("Ingresa el nuevo Precio");
+                                            precio = scan.nextDouble();
+                                            mueble.setPrecio(precio); // Actualiza el precio
+                                            break;
+
+                                        case 4: // Opción para editar el número de piezas
+                                            System.out.println("Ingresa el nuevo Numero de Piezas");
+                                            noPiezas = scan.nextInt();
+                                            mueble.setNoPiezas(noPiezas); // Actualiza el número de piezas
+                                            break;
+
+                                        case 5 : // Opción para editar la ubicación
+                                            System.out.println("Ingresa la nueva ubicacion");
+                                            ubicacion = scan.nextLine();
+                                            mueble.setUbicacion(ubicacion); // Actualiza la ubicación
+                                            break;
+
+                                        case 6: // Opción para salir del menú de edición
+                                            System.out.println("Regresando al menu principal...");
+                                            break;
+
+                                        default: // Manejo de opción inválida
+                                            System.out.println("Opcion invalida");
+                                            break;
+                                    }
+
+                                } while (menuS > 6); // Repite mientras la opción sea válida
+                            } else {
+                                System.out.println("Indice fuera de rango"); // Mensaje de error si el índice está fuera de rango
+                            }
+                        }
+                        
+                        break; // Finaliza el caso 2
+
+                    case 3: // Opción para mostrar registros
+                        System.out.println("*** Opcion para mostrar registros ***");
+                        
+                        if (imp.lista.size() > 0) { // Verifica si hay registros para mostrar
+                            imp.mostrar(); // Muestra los registros
+                        } else {
+                            System.err.println("no hay registros disponibles"); // Mensaje de error si no hay registros
+                        }
+                        break;
+
+                    case 4: // Opción para eliminar un registro
+                        System.out.println(" **Opcion para eliminar un registro***");
+                        imprimirDatos(imp); // Imprime los muebles registrados
+                        
+                        if (imp.lista.size() > 0) { // Verifica si hay registros para eliminar
+                            System.out.println("Indica el indice que deseas eliminar");
+                            indice  =  scan.nextInt(); // Lee el índice del mueble a eliminar
+                            
+                            // Valida si el índice está en el rango
+                            if (indice >= 0 && indice < imp.lista.size()) {
+                                imp.eliminar(indice); // Elimina el mueble
+                                System.out.println("Eliminacion exitosa"); // Confirma la eliminación
+                            } else {
+                                System.out.println("Indice fuera de rango
+                            } else {
+                                System.out.println("Indice fuera de rango"); // Mensaje de error si el índice está fuera de rango
+                            }
+                        }
+                        break; // Finaliza el caso 4
+
+                    case 5: // Opción para buscar un registro
+                        System.out.println("Opcion para buscar");
+                        imprimirDatos(imp); // Imprime los muebles registrados
+                        
+                        if (imp.lista.size() > 0) { // Verifica si hay registros disponibles para buscar
+                            System.out.println("Indica el indice para mostrar informacion");
+                            indice = scan.nextInt(); // Lee el índice deseado
+                            
+                            // Valida que el índice sea válido
+                            if (indice >= 0 && indice < imp.lista.size()) {
+                                mueble = imp.buscar(indice); // Busca el mueble por índice
+                                System.out.println("Esta es la informacion del mueble"); // Mensaje de información adicional
+                                System.out.println(mueble); // Muestra la información del mueble encontrado
+                            } else {
+                                System.out.println("indice no valido"); // Mensaje de error si el índice no es válido
+                            }
+                        }
+                        
+                        break; // Finaliza el caso 5
+
+                    case 6: // Opción para contar el total de registros
+                        System.out.println("OPCION PARA CONTAR LA CANTIDAD DE ELEMENTOS");
+                        imp.contarRegistros(); // Llama al método para contar registros
+                        break;
+
+                    default: // Manejo de opción inválida
+                        System.out.println("Opcion Invalida"); // Mensaje para opciones no válidas
+                        break;
+                }
+
+            } catch(InputMismatchException e) { // Captura de excepciones por entradas no válidas
+                System.out.println("Entrada invalida, porfavor ingresa un numero"); // Mensaje de error informativo
+                scan.nextLine(); // Limpia el buffer para permitir nueva entrada
+            } catch (Exception e) { // Captura de cualquier otra excepción inesperada
+                System.err.println("Ocurrio un error inesperado"); // Mensaje de error genérico
+            }
+
+        } while (menuP < 7); // Repite el bucle hasta que el usuario seleccione salir (opción 7)
+
+        scan.close(); // Cierra el escáner para liberar recursos
+    }
+
+    public static void imprimirDatos(Implementacion imp) { // Método estático para imprimir muebles registrados
+        System.out.println("**** MUEBLES REGISTRADOS ****");
+        
+        if (imp.lista.size() > 0) { // Verifica si hay muebles registrados
+            for (int i = 0; i < imp.lista.size(); i++) { // Itera sobre la lista de muebles
+                System.out.println("El mueble [" + i + "] de color: " + imp.lista.get(i).getColor()); // Imprime el color del mueble
+            }
+        } else {
+            System.err.println("NO HAY REGISTROS DISPONIBLES"); // Mensaje de error si no hay muebles registrados
+        }
+    }
+}
+
+                       

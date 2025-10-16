@@ -1,0 +1,8 @@
+package com.mx.Lambda;
+
+import java.util.List;
+
+@FunctionalInterface
+interface AverageCalculator {
+    double calculateAverage(List<Alumno> alumnos);
+}

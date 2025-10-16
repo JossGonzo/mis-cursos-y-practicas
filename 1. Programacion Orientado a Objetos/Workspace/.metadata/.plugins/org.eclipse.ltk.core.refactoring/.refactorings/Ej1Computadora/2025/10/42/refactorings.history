@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename type &apos;com.mx.Computarora.Coputadora&apos; to &apos;Computadora&apos;&#x0D;&#x0A;- Original project: &apos;Ej1Computadora&apos;&#x0D;&#x0A;- Original element: &apos;com.mx.Computarora.Coputadora&apos;&#x0D;&#x0A;- Renamed element: &apos;com.mx.Computarora.Computadora&apos;&#x0D;&#x0A;- Update references to refactored element&#x0D;&#x0A;- Update textual occurrences in comments and strings" description="Rename type &apos;Coputadora&apos;" flags="589830" id="org.eclipse.jdt.ui.rename.type" input="/src&lt;com.mx.Computarora{Coputadora.java[Coputadora" matchStrategy="1" name="Computadora" qualified="false" references="true" similarDeclarations="false" stamp="1760369579433" textual="false" version="1.0"/>
+</session>
